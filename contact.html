@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroblo | CONTACT</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --dark:#0a0a10; --blue:#3b9dd2; --muted:#666; --light:#f5f5f0; }
+        html { scroll-behavior: smooth; }
+        body { font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Hiragino Sans',Arial,sans-serif; background:var(--dark); color:#fff; overflow-x:hidden; }
+
+        /* NAV */
+        nav { position:fixed; top:0; width:100%; z-index:200; padding:16px 48px; display:flex; justify-content:space-between; align-items:center; background:rgba(5,5,10,0.75); backdrop-filter:blur(16px); }
+        .logo-wrap { display:flex; align-items:center; gap:10px; text-decoration:none; }
+        .logo-text { font-size:17px; font-weight:900; color:#fff; letter-spacing:0.02em; }
+        .nav-links { display:flex; gap:24px; }
+        .nav-links a { color:rgba(255,255,255,0.8); text-decoration:none; font-size:12px; font-weight:600; letter-spacing:0.05em; transition:color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color:#fff; }
+
+        /* AURORA HEADER */
+        .page-header {
+            position:relative; min-height:360px; display:flex; align-items:flex-end; padding:70px 80px;
+            overflow:hidden;
+        }
+        .header-aurora {
+            position:absolute; inset:0;
+            background: linear-gradient(180deg, #0d1a4e 0%, #1f3fa8 15%, #2f5fc9 28%, #3b9dd2 45%, #2f7be8 62%, #4455d0 75%, #6b35c9 85%, #8b2fc9 100%);
+        }
+        .header-aurora::before {
+            content:''; position:absolute; inset:0;
+            background: repeating-linear-gradient(90deg, transparent 0px, transparent 40px, rgba(255,255,255,0.012) 40px, rgba(255,255,255,0.012) 42px);
+        }
+        .header-overlay { position:absolute; inset:0; background:linear-gradient(to right, rgba(5,5,10,0.65) 0%, rgba(5,5,10,0.2) 70%, transparent 100%); }
+        .header-glitch { position:absolute; inset:0; background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px); }
+        .page-header-content { position:relative; z-index:1; color:#fff; }
+        .page-header h1 { font-size:clamp(44px,6vw,80px); font-weight:900; letter-spacing:0.02em; line-height:1; margin-bottom:12px; }
+        .page-header p { font-size:16px; opacity:0.75; letter-spacing:0.05em; }
+
+        /* BREADCRUMB */
+        .breadcrumb { background:rgba(255,255,255,0.05); border-bottom:1px solid rgba(255,255,255,0.08); padding:14px 80px; display:flex; gap:8px; align-items:center; font-size:12px; color:rgba(255,255,255,0.45); }
+        .breadcrumb a { color:rgba(255,255,255,0.45); text-decoration:none; transition:color 0.2s; }
+        .breadcrumb a:hover { color:rgba(255,255,255,0.8); }
+        .breadcrumb span { color:var(--blue); }
+
+        /* LINE CTA */
+        .line-cta {
+            position:relative; overflow:hidden;
+            padding:80px; text-align:center;
+        }
+        .line-bg { position:absolute; inset:0; background:linear-gradient(135deg,#0d1533,#1a2255,#0d1533); }
+        .line-glow { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:600px; height:400px; background:radial-gradient(ellipse, rgba(59,157,210,0.12) 0%, transparent 70%); pointer-events:none; }
+        .line-content { position:relative; z-index:1; }
+        .stag { font-size:11px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; color:var(--blue); display:block; margin-bottom:16px; }
+        .line-cta h2 { font-size:clamp(20px,2.5vw,28px); font-weight:900; margin-bottom:12px; color:#fff; }
+        .line-cta p { font-size:14px; color:rgba(255,255,255,0.6); margin-bottom:32px; line-height:1.8; }
+        .btn-line {
+            display:inline-flex; align-items:center; gap:10px;
+            background:#06C755; color:#fff; padding:18px 48px; border-radius:8px;
+            text-decoration:none; font-weight:700; font-size:16px;
+            transition:opacity 0.2s, transform 0.2s;
+            box-shadow: 0 8px 32px rgba(6,199,85,0.3);
+        }
+        .btn-line:hover { opacity:0.88; transform:translateY(-2px); }
+
+        /* FORM SECTION */
+        .form-sec {
+            position:relative; overflow:hidden;
+            padding:100px 80px;
+        }
+        .form-bg { position:absolute; inset:0; background:linear-gradient(160deg,#080812,#0f0820,#080812); }
+        .form-glow { position:absolute; top:-100px; right:-100px; width:500px; height:500px; background:radial-gradient(ellipse, rgba(168,85,247,0.08) 0%, transparent 70%); pointer-events:none; }
+        .form-inner { position:relative; z-index:1; max-width:640px; margin:0 auto; }
+        .form-heading { text-align:center; font-size:clamp(16px,2vw,22px); font-weight:900; line-height:1.7; margin-bottom:48px; color:rgba(255,255,255,0.9); }
+
+        .form-group { margin-bottom:24px; }
+        .form-label { display:block; font-size:13px; font-weight:600; margin-bottom:8px; color:rgba(255,255,255,0.7); letter-spacing:0.05em; }
+        .form-label .req { color:#f87171; margin-left:4px; }
+        .form-input, .form-textarea {
+            width:100%; padding:14px 16px;
+            border:1px solid rgba(255,255,255,0.12); border-radius:6px;
+            font-size:14px; font-family:inherit;
+            transition:border-color 0.2s, background 0.2s;
+            background:rgba(255,255,255,0.05); color:#fff;
+        }
+        .form-input:focus, .form-textarea:focus { outline:none; border-color:var(--blue); background:rgba(59,157,210,0.08); }
+        .form-textarea { min-height:160px; resize:vertical; line-height:1.7; }
+        ::placeholder { color:rgba(255,255,255,0.25); }
+
+        .form-check { display:flex; align-items:flex-start; gap:10px; margin-bottom:32px; }
+        .form-check input { width:16px; height:16px; margin-top:2px; accent-color:var(--blue); flex-shrink:0; cursor:pointer; }
+        .form-check label { font-size:13px; color:rgba(255,255,255,0.45); cursor:pointer; line-height:1.6; }
+
+        .btn-submit {
+            display:block; width:100%;
+            background:linear-gradient(135deg,var(--blue),#a855f7);
+            color:#fff;
+            padding:18px; border:none; border-radius:6px;
+            font-size:15px; font-weight:700; cursor:pointer;
+            font-family:inherit; letter-spacing:0.05em;
+            transition:opacity 0.2s, transform 0.2s;
+            box-shadow: 0 8px 32px rgba(59,157,210,0.25);
+        }
+        .btn-submit:hover { opacity:0.88; transform:translateY(-2px); }
+
+        /* FOOTER */
+        footer { background:#000; padding:48px 80px; display:flex; flex-direction:column; align-items:center; gap:20px; }
+        .fnav { display:flex; gap:36px; }
+        .fnav a { color:rgba(255,255,255,0.45); text-decoration:none; font-size:12px; font-weight:600; letter-spacing:0.05em; transition:color 0.2s; }
+        .fnav a:hover { color:#fff; }
+        footer small { color:rgba(255,255,255,0.25); font-size:11px; }
+
+        @media(max-width:900px){
+            nav{padding:14px 20px;} .nav-links{display:none;}
+            .page-header,.form-sec,.line-cta{padding:80px 24px;}
+            .breadcrumb{padding:14px 24px;}
+            footer{padding:40px 24px;}
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo-wrap">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><polygon points="18,3 34,33 2,33" fill="none" stroke="url(#nlg)" stroke-width="2.5"/><defs><linearGradient id="nlg" x1="2" y1="33" x2="34" y2="3"><stop offset="0%" stop-color="#3b9dd2"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs></svg>
+        <span class="logo-text">Aroblo</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="company.html">COMPANY</a>
+        <a href="service.html">SERVICE</a>
+        <a href="contact.html" class="active">CONTACT</a>
+    </div>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header">
+    <div class="header-aurora"></div>
+    <div class="header-overlay"></div>
+    <div class="header-glitch"></div>
+    <div class="page-header-content">
+        <h1>CONTACT</h1>
+        <p>お問い合わせ</p>
+    </div>
+</div>
+
+<div class="breadcrumb"><a href="index.html">HOME</a> › <span>CONTACT</span></div>
+
+<!-- LINE CTA -->
+<div class="line-cta">
+    <div class="line-bg"></div>
+    <div class="line-glow"></div>
+    <div class="line-content">
+        <span class="stag">EASY CONTACT</span>
+        <h2>まずはLINEで気軽に相談！</h2>
+        <p>「話だけ聞いてみたい」「何から始めればいいか分からない」<br>そんな方はLINEからお気軽にどうぞ。3分で完了します。</p>
+        <a href="#" class="btn-line">
+            <svg width="22" height="22" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#fff" fill-opacity="0.15"/><path d="M24 8C15.163 8 8 14.268 8 22c0 5.048 2.934 9.49 7.37 12.13L14 40l5.72-2.867C21.1 37.68 22.52 38 24 38c8.837 0 16-6.268 16-14S32.837 8 24 8z" fill="#fff"/></svg>
+            LINEで相談してみる
+        </a>
+    </div>
+</div>
+
+<!-- FORM -->
+<section class="form-sec">
+    <div class="form-bg"></div>
+    <div class="form-glow"></div>
+    <div class="form-inner">
+        <p class="form-heading">弊社へのお問い合わせは<br>こちらのフォームより承っております。</p>
+
+        <form>
+            <div class="form-group">
+                <label class="form-label">お名前 <span class="req">*</span></label>
+                <input type="text" class="form-input" placeholder="Your Name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">メールアドレス <span class="req">*</span></label>
+                <input type="email" class="form-input" placeholder="Email Address">
+            </div>
+            <div class="form-group">
+                <label class="form-label">お問い合わせ内容 <span class="req">*</span></label>
+                <textarea class="form-textarea" placeholder="お問い合わせ内容をご記入ください"></textarea>
+            </div>
+            <div class="form-check">
+                <input type="checkbox" id="privacy">
+                <label for="privacy">プライバシーポリシーに同意して送信する</label>
+            </div>
+            <button type="submit" class="btn-submit">この内容で送信する ›</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <nav class="fnav">
+        <a href="index.html">HOME</a>
+        <a href="company.html">COMPANY</a>
+        <a href="service.html">SERVICE</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+    <small>(C)2024 Aroblo</small>
+</footer>
+</body>
+</html>
